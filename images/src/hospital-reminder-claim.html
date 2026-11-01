@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>병원 예약 알림 — 중복 발송 방지</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="frame"><h1>병원 예약 알림 — 중복 발송 방지</h1><div class="sub">spring-boot가 Pod 2개로 실행되어 스케줄러도 2개가 동시에 동작</div><div class="cols">
+<div class="col bad"><h2>문제</h2><div class="body">
+<div class="box">Pod A 스케줄러 → 알림 #101 조회</div>
+<div class="box">Pod B 스케줄러 → 알림 #101 조회</div><div class="arrow">▼</div>
+<div class="box"><span class="pill no">중복 발송</span><small>같은 보호자에게 같은 알림이 두 번</small></div></div></div>
+<div class="harrow">›</div>
+<div class="col good"><h2>해결: Claim 패턴</h2><div class="body">
+<pre><span class="k">UPDATE</span> appointment_reminders
+<span class="k">SET</span> status = 'PROCESSING',
+    processing_by = #{instanceId},
+    processing_at = #{appNow}
+<span class="k">WHERE</span> status = 'PENDING'
+  <span class="k">AND</span> remind_at &lt;= #{appNow}</pre>
+<div class="box">상태를 먼저 바꾼 Pod만 발송<small>다른 Pod는 이미 PROCESSING이라 건너뜀</small></div></div></div>
+<div class="harrow">›</div>
+<div class="col good"><h2>복구</h2><div class="body">
+<div class="box">Pod가 처리 중 죽으면?<small>PROCESSING에 멈춘 알림 발생</small></div><div class="arrow">▼</div>
+<div class="box">좀비 알림 회수<small>오래된 <code>PROCESSING</code>을 <code>PENDING</code>으로 되돌림</small></div><div class="arrow">▼</div>
+<div class="box"><span class="pill ok">알림 1회</span><small>누락 없이 한 번만 발송</small></div></div></div>
+</div><div class="bottom"><span>DB 조건부 UPDATE로 선점</span><span>별도 분산 락 없이 해결</span><span>처리 중 장애 시 자동 회수</span></div></div></body></html>
