@@ -1,11 +1,15 @@
 # AMAPill — 개인 기여 포트폴리오
 
+![AMAPill 프로젝트 소개와 개인 기여: 3인 팀, 개발 기간, 가족·예약·건강관리, AI 검색·가드레일, 알림 안정화·최적화](../assets/amapill-contributions.png)
+
 [← 포트폴리오 목록](../README.md)
 
 [인포그래픽 13종 파일 목록](./images/infographics/)
 
 > MSA 기반 가족 건강관리 플랫폼 · 3인 팀 · 2025.11 ~ 2025.12 (7주 MVP)
-> 이 문서는 제가 맡은 범위만 다룹니다. 팀 저장소: [KOSA2025-FINAL-PROJECT-TEAM3](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3)
+> 이 문서는 제가 맡은 범위만 다룹니다. [공개 프로젝트 문서](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/.github) · [공개 프론트 코드](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/Front)
+
+백엔드·Spring Cloud 관련 저장소는 비공개입니다. 아래 백엔드 PR·이슈 번호는 당시 변경 이력을 식별하기 위한 기록이며, 공개 열람 링크가 아닙니다. 설계·화면·변경 설명은 이 문서에서, 공개 소스와 프론트 PR은 프론트 저장소에서 확인할 수 있습니다.
 
 어르신의 복약 관리를 가족이 함께 모니터링하는 웹 플랫폼입니다. 보호자는 가족 그룹으로 어르신의 복약·식단·병원 일정을 확인하고, 미복약이나 예약 시간이 되면 앱과 카카오톡으로 알림을 받습니다.
 
@@ -33,22 +37,40 @@
 
 ![AMAPill 시스템 구조](./images/infographics/system-overview.png)
 
-HTTP 로그인 요청·인증 응답과 Kafka 영구 차단 이벤트는 별도 경로입니다. 아래 Mermaid는 요청 및 이벤트 방향을 요약합니다.
+로그인 시 auth-service가 발급한 JWT가 Gateway를 거쳐 프론트엔드로 돌아옵니다. 이후 프론트엔드가 JWT를 포함해 업무 API를 요청하면 Gateway가 검증하고 코어로 전달합니다. 코어는 카카오 알림에 필요한 토큰을 auth-service에서 별도 HTTP 호출로 조회합니다.
 
 ```mermaid
 flowchart LR
-  FE["Frontend<br/>React · Vite · MUI"] --> GW["Spring Cloud Gateway<br/>라우팅 · 인증 역할 분리"]
-  GW --> AUTH["auth-service<br/>JWT 인증/인가"]
-  GW --> CORE["spring-boot 코어<br/>가족 · 복약 · 알림 · 병원예약 · 질병 · AI"]
+  FE["Frontend<br/>React · Vite · MUI"] <-->|"HTTP 요청·응답"| GW["Spring Cloud Gateway<br/>JWT 검증 · 라우팅"]
+  GW <-->|"로그인 요청 · JWT 응답"| AUTH["auth-service<br/>로그인 · 토큰 발급"]
+  GW -->|"JWT 검증 후 업무 API 전달"| CORE["spring-boot 코어<br/>가족 · 복약 · 알림 · 병원예약 · 질병 · AI"]
+  CORE <-->|"HTTP · 카카오 토큰 조회·응답"| AUTH
   CORE --> MYSQL[("MySQL")]
   CORE --> REDIS[("Redis<br/>캐싱 · 알림 상태 · 차단")]
   CORE --> PG[("PostgreSQL<br/>pgvector")]
-  CORE -- "Kafka" --> AUTH
+  CORE -. "Kafka · AI 영구 차단 이벤트" .-> AUTH
   CORE --> EXT["External API<br/>OpenAI · 공공데이터(이약은요) · Kakao"]
 ```
 
 - 배포(팀원 담당): 팀원 PC를 묶은 Kubernetes 클러스터에서 서비스했고, 파일 저장은 AWS 스토리지를 썼습니다. gateway·auth-service·spring-boot는 각각 Pod 2개(replica)로 실행됩니다.
 - 로컬 개발은 Docker Compose로 했습니다.
+
+### 데이터베이스 ERD
+
+2025년 12월 26일 기준 팀 프로젝트의 ERD v7.2입니다. MySQL과 PostgreSQL의 테이블 27개를 포함합니다.
+
+<details>
+<summary>전체 ERD 보기</summary>
+
+![AMAPill 전체 ERD v7.2](./images/erd/AMApill_ERD_v7_2_Grouped.png)
+
+</details>
+
+컬럼과 관계를 확대해서 보려면 도메인별 이미지를 열어보세요.
+
+- [인증·가족](./images/erd/AMApill_ERD_v7_2_Part1_Family.png)
+- [복약·질병](./images/erd/AMApill_ERD_v7_2_Part2_Medication_Disease.png)
+- [보안·병원 예약·AI](./images/erd/AMApill_ERD_v7_2_Part3_Security_Appointment_AI.png)
 
 ## 2. 담당 역할
 
@@ -128,7 +150,7 @@ flowchart LR
 
 - 영구 차단은 Kafka 이벤트(`user.ai.ban.events`)로 auth-service에 전달해 DB에 저장합니다. Redis가 재시작돼도 차단이 유지됩니다.
 - 차단과 탐지 이력은 `abuse_audit_log`에 남기고(L8), 관리자 API로 상태를 복구할 수 있습니다.
-- PR: [spring-boot #76](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/spring-boot/pull/76)
+- PR: `spring-boot #76` (비공개 변경 기록)
 
 ### 4-2. 병원 예약 스케줄링 — 3단계 알림과 중복 발송 방지
 
@@ -140,7 +162,7 @@ flowchart LR
 - 스케줄러가 1분마다 발송 대상을 조회해 SSE와 카카오톡으로 보냅니다. 예약 정보는 `bulkFetchAppointments()`로 한 번에 조회해 N+1을 피했습니다.
 - 다중 서버에서는 같은 알림이 여러 번 나갈 수 있습니다. 그래서 `UPDATE ... SET status = 'PROCESSING' WHERE status = 'PENDING'`으로 먼저 선점(Claim)한 서버만 발송하게 했습니다. 오래 `PROCESSING`에 머문 알림은 다시 `PENDING`으로 되돌립니다.
 - 운영 환경에서 spring-boot가 Pod 2개로 실행되므로, 두 스케줄러가 같은 알림을 동시에 집는 상황을 이 방식으로 막았습니다.
-- PR: [spring-boot #116](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/spring-boot/pull/116) (백엔드) · [spring-boot #129](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/spring-boot/pull/129) (30분 전 알림 누락 수정) · [Front #133](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/Front/pull/133) (프론트엔드)
+- PR: `spring-boot #116` (비공개 변경 기록) (백엔드) · `spring-boot #129` (비공개 변경 기록) (30분 전 알림 누락 수정) · [Front #133](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/Front/pull/133) (프론트엔드)
 
 ### 4-3. 약품 검색과 AI 보완 Fallback
 
@@ -153,7 +175,7 @@ flowchart LR
 | 악용 방지 | 4-1의 가드와 Three-Strike를 그대로 적용합니다. 차단된 사용자는 Fallback에서 제외되고, 화면에는 차단 대신 일반 검색 실패로 보입니다. |
 | Result | 공공 API 장애에도 검색이 이어지고, 같은 약을 다시 물을 때는 캐시로 바로 응답해 AI 비용이 들지 않습니다. |
 
-PR: [spring-boot #47](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/spring-boot/issues/47) (약품 검색·AI 엔드포인트) · [spring-boot #115](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/spring-boot/pull/115) (AI 약품 정보 캐싱)
+PR: `spring-boot #47` (비공개 변경 기록) (약품 검색·AI 엔드포인트) · `spring-boot #115` (비공개 변경 기록) (AI 약품 정보 캐싱)
 
 ### 4-4. N+1 쿼리 최적화
 
@@ -165,7 +187,7 @@ PR: [spring-boot #47](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/spring-boo
 | Solution | 로그를 조회한 뒤 `medicationId`·`prescriptionId`를 Set으로 모아 MyBatis `IN` 절 `findByIds`로 한 번에 조회하고, 결과를 Map으로 바꿔 응답을 조립합니다. |
 | Result | 쿼리 197개 → 3개(98.5% 감소), 로그 수에 비례하던 쿼리 증가 제거 |
 
-PR: [spring-boot #113](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/spring-boot/pull/113)
+PR: `spring-boot #113` (비공개 변경 기록)
 
 ### 4-5. 알림 시스템 안정화
 
@@ -196,7 +218,7 @@ amapill.medication.check-interval-ms=30000
 | --- | --- |
 | ![가족 알림 설정](./images/screens/10-family-notification-settings.png) | ![Redis 설정 Hash](./images/screens/11-redis-settings-hash.png) |
 
-PR: [spring-boot #141](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/spring-boot/pull/141) (Fail-Safe·다단계 알림·설정 외부화) · [spring-boot #143](https://github.com/KOSA2025-FINAL-PROJECT-TEAM3/spring-boot/pull/143) (시니어별 세부 제어)
+PR: `spring-boot #141` (비공개 변경 기록) (Fail-Safe·다단계 알림·설정 외부화) · `spring-boot #143` (비공개 변경 기록) (시니어별 세부 제어)
 
 **알림 목록의 무한 스크롤**
 

@@ -1,2 +1,22 @@
 .idea/
 .DS_Store
+
+# Local image drafts and superseded diagrams
+/amapill/images/diagrams/ai-guard-8-layers.png
+/amapill/images/diagrams/frontend-performance.png
+/amapill/images/diagrams/hospital-reminder-3-stage.png
+/amapill/images/diagrams/hospital-reminder-claim.png
+/amapill/images/diagrams/n-plus-1.png
+/amapill/images/diagrams/notification-stability.png
+/amapill/images/diagrams/realtime-notification.png
+/amapill/images/generated/ai-guard-8-layers-v2.png
+/amapill/images/generated/family-care-flow-before-delivery-correction.png
+/amapill/images/generated/frontend-performance-v2.png
+/amapill/images/generated/hospital-reminder-3-stage-v2.png
+/amapill/images/generated/hospital-reminder-claim-v2.png
+/amapill/images/generated/n-plus-1-v2.png
+/amapill/images/generated/notification-stability-v2.png
+/amapill/images/generated/realtime-notification-v2.png
+/amapill/images/infographics/notification-stability-original-edited.png
+/amapill/images/infographics/notification-stability-slide.png
+/amapill/images/infographics/notification-stability-slide.svg
