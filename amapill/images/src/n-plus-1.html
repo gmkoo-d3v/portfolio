@@ -1,21 +1,23 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><title>N+1 쿼리 문제 해결</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="frame"><h1>N+1 쿼리 문제 해결</h1><div class="sub">복약 로그 90건 조회 기준 · MyBatis</div><div class="cols">
-<div class="col bad"><h2>개선 전 — 쿼리 197개</h2><div class="body">
-<pre><span class="k">for</span> (log : logs) {        <span class="c">// 90건</span>
-  medicationMapper.findById(...)
-  prescriptionMapper.findById(...)
+<body><div class="frame"><h1>N+1 쿼리 문제 해결</h1><div class="sub">복약 로그 90건 · 약 10 · 처방전 4 · MyBatis · 2026-11-04 재측정</div><div class="cols">
+<div class="col bad"><h2>개선 전 — 요청당 SQL 29회</h2><div class="body">
+<pre><span class="k">for</span> (id : medicationIds) {   <span class="c">// 약 10</span>
+  medicationMapper.findById(id)
+}
+<span class="k">for</span> (id : prescriptionIds) { <span class="c">// 처방전 4</span>
+  prescriptionMapper.findById(id)
 }</pre>
-<div class="box">메인 1 + Medication 최대 90 + Prescription 최대 90 + 기타</div>
-<div class="box">로그 수에 비례해 DB 왕복 증가</div></div></div>
+<div class="box">로그 1 + 단건 조회 14 + nested select 14<small>findById 약 10·처방전 4 / 스케줄 10·처방전별 약 4</small></div>
+<div class="box">약물·처방전 수에 비례해 DB 왕복 증가</div></div></div>
 <div class="harrow">›</div>
-<div class="col good"><h2>개선 후 — 쿼리 3개</h2><div class="body">
+<div class="col good"><h2>개선 후 — 요청당 SQL 17회</h2><div class="body">
 <pre><span class="c">// 1. 로그 조회 후 ID를 Set으로 수집</span>
 medicationMapper.findByIds(ids)    <span class="c">// IN 절</span>
 prescriptionMapper.findByIds(ids)  <span class="c">// IN 절</span>
 <span class="c">// 2. 결과를 Map으로 만들어 응답 조립</span></pre>
-<div class="box">로그 1 + Medication 1 + Prescription 1</div>
-<div class="box">응답 조립 시 추가 DB 조회 없음</div></div></div>
+<div class="box">로그 1 + IN 일괄 조회 2 + nested select 14</div>
+<div class="box">남은 14회: ResultMap nested select<small>후속 과제 — nested 없는 ResultMap 분리</small></div></div></div>
 </div><div class="bottom">
-<div class="stat"><div class="big">197 → 3</div><small>쿼리 수</small></div>
-<div class="stat"><div class="big">98.5%↓</div><small>감소율</small></div>
-<div class="stat"><div class="big">O(1)</div><small>로그 수와 무관한 쿼리 수</small></div></div></div></body></html>
+<div class="stat"><div class="big">29 → 17</div><small>요청당 SQL (−41%)</small></div>
+<div class="stat"><div class="big">14 → 2</div><small>단건 조회 → IN 절 일괄 조회</small></div>
+<div class="stat"><div class="big">17 = 17</div><small>MyBatis 로그 · MySQL general_log 교차 확인</small></div></div></div></body></html>

@@ -1,7 +1,32 @@
+# codeguide working docs (local system of record, not published)
+/docs/
+
+# IDE / OS
 .idea/
-.DS_Store
+.vscode/
+**/.DS_Store
+Thumbs.db
+*.swp
+
+# Local secrets and env files (examples stay tracked)
+.env
+.env.*
+*.env
+!*.env.example
+
+# Logs and temp files (measurement evidence logs stay tracked)
+*.log
+!/amapill/evidence/**/*.log
+node_modules/
+tmp/
+*.tmp
+
+# Working notes not meant for publication
+/AMAPILL_FACTCHECK.md
+/assets/overview-image-prompts.md
 
 # Local image drafts and superseded diagrams
+/amapill/images/generated/
 /amapill/images/diagrams/ai-guard-8-layers.png
 /amapill/images/diagrams/frontend-performance.png
 /amapill/images/diagrams/hospital-reminder-3-stage.png
@@ -9,14 +34,9 @@
 /amapill/images/diagrams/n-plus-1.png
 /amapill/images/diagrams/notification-stability.png
 /amapill/images/diagrams/realtime-notification.png
-/amapill/images/generated/ai-guard-8-layers-v2.png
-/amapill/images/generated/family-care-flow-before-delivery-correction.png
-/amapill/images/generated/frontend-performance-v2.png
-/amapill/images/generated/hospital-reminder-3-stage-v2.png
-/amapill/images/generated/hospital-reminder-claim-v2.png
-/amapill/images/generated/n-plus-1-v2.png
-/amapill/images/generated/notification-stability-v2.png
-/amapill/images/generated/realtime-notification-v2.png
 /amapill/images/infographics/notification-stability-original-edited.png
 /amapill/images/infographics/notification-stability-slide.png
 /amapill/images/infographics/notification-stability-slide.svg
+
+# Original capture containing invitation credentials
+/amapill/images/screens/스크린샷 2026-11-03 오후 11.45.31.png

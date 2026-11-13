@@ -1,0 +1,1332 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.8)
+
+09:03:38.135|main|com.amapill.backend.AmaPillBackendApplication|Starting AmaPillBackendApplication v0.0.1-SNAPSHOT using Java 21.0.13.0.2 with PID 63955 (/Users/gm/project/JAVA/team-project/msa-project-3rd/.worktrees/spring-boot-before-n1/build/libs/spring-boot-0.0.1-SNAPSHOT.jar started by gm in /Users/gm/project/JAVA/team-project/msa-project-3rd/.worktrees/spring-boot-after-n1)
+09:03:38.136|main|com.amapill.backend.AmaPillBackendApplication|Running with Spring Boot v3.5.8, Spring v6.2.14
+09:03:38.136|main|com.amapill.backend.AmaPillBackendApplication|No active profile set, falling back to 1 default profile: "default"
+09:03:38.629|main|com.amapill.backend.global.config.GoogleVisionConfig|⚠️  GOOGLE_VISION_API_KEY가 유효하지 않습니다 (길이: 31자). → gpt-5-mini vision으로 폴백합니다.
+09:03:38.857|main|org.springframework.data.repository.config.RepositoryConfigurationDelegate|Multiple Spring Data modules found, entering strict repository configuration mode
+09:03:38.857|main|org.springframework.data.repository.config.RepositoryConfigurationDelegate|Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+09:03:38.868|main|org.springframework.data.repository.config.RepositoryConfigurationDelegate|Finished Spring Data repository scanning in 6 ms. Found 0 JPA repository interfaces.
+09:03:38.873|main|org.springframework.data.repository.config.RepositoryConfigurationDelegate|Multiple Spring Data modules found, entering strict repository configuration mode
+09:03:38.874|main|org.springframework.data.repository.config.RepositoryConfigurationDelegate|Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+09:03:38.882|main|org.springframework.data.repository.config.RepositoryConfigurationDelegate|Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+09:03:39.015|main|org.springframework.cloud.context.scope.GenericScope|BeanFactory id=9ee8dc9c-4ec4-3a59-892e-7cff5a865eb2
+09:03:39.460|main|org.springframework.boot.web.embedded.tomcat.TomcatWebServer|Tomcat initialized with port 18082 (http)
+09:03:39.469|main|org.apache.catalina.core.StandardService|Starting service [Tomcat]
+09:03:39.470|main|org.apache.catalina.core.StandardEngine|Starting Servlet engine: [Apache Tomcat/10.1.49]
+09:03:39.486|main|org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/]|Initializing Spring embedded WebApplicationContext
+09:03:39.487|main|org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext|Root WebApplicationContext: initialization completed in 1329 ms
+09:03:39.739|main|org.hibernate.jpa.internal.util.LogHelper|HHH000204: Processing PersistenceUnitInfo [name: default]
+09:03:39.772|main|org.hibernate.Version|HHH000412: Hibernate ORM core version 6.6.36.Final
+09:03:39.789|main|org.hibernate.cache.internal.RegionFactoryInitiator|HHH000026: Second-level cache disabled
+09:03:39.951|main|org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo|No LoadTimeWeaver setup: ignoring JPA class transformer
+09:03:39.967|main|com.zaxxer.hikari.HikariDataSource|HikariPool-1 - Starting...
+09:03:40.138|main|com.zaxxer.hikari.pool.HikariPool|HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@24ae2183
+09:03:40.139|main|com.zaxxer.hikari.HikariDataSource|HikariPool-1 - Start completed.
+09:03:40.160|main|org.hibernate.orm.deprecation|HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+09:03:40.160|main|org.hibernate.orm.deprecation|HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+09:03:40.168|main|org.hibernate.orm.connections.pooling|HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+09:03:40.338|main|org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator|HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+09:03:40.340|main|org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean|Initialized JPA EntityManagerFactory for persistence unit 'default'
+09:03:40.810|main|com.amapill.backend.global.config.OpenAiConfig|Analysis ChatClient configured: model=gpt-5.1, maxTokens=4000
+09:03:41.418|main|com.amapill.backend.global.config.OpenAiConfig|Vision ChatClient configured: model=gpt-4o, maxTokens=200
+09:03:41.660|main|org.springframework.boot.autoconfigure.orm.jpa.JpaBaseConfiguration$JpaWebConfiguration|spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+09:03:41.771|main|com.amapill.backend.domain.ocr.infrastructure.external.GoogleVisionOcrService|✅ GoogleVisionOcrService 초기화됨
+09:03:41.821|main|com.amapill.backend.global.config.CacheConfig|🔧 Redis Cache Manager 초기화 - Prefix: amapill:, TTL: 24시간
+09:03:41.995|main|com.zaxxer.hikari.HikariDataSource|pgvector-guard - Starting...
+09:03:42.070|main|com.zaxxer.hikari.pool.HikariPool|pgvector-guard - Added connection org.postgresql.jdbc.PgConnection@5f016147
+09:03:42.070|main|com.zaxxer.hikari.HikariDataSource|pgvector-guard - Start completed.
+09:03:42.136|main|org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver|Exposing 3 endpoints beneath base path '/actuator'
+09:03:42.345|main|org.springframework.ai.vectorstore.pgvector.PgVectorStore|Using the vector table name: vector_store. Is empty: false
+09:03:42.346|main|org.springframework.ai.vectorstore.pgvector.PgVectorStore|Initializing PGVectorStore schema for table: vector_store in schema: public
+09:03:42.347|main|org.springframework.ai.vectorstore.pgvector.PgVectorStore|vectorTableValidationsEnabled false
+09:03:42.926|main|org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler|Starting...
+09:03:42.927|main|org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler|BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@43f91cc8]]
+09:03:42.927|main|org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler|Started.
+09:03:42.932|main|org.springframework.boot.web.embedded.tomcat.TomcatWebServer|Tomcat started on port 18082 (http) with context path '/'
+09:03:42.954|main|org.apache.kafka.clients.consumer.ConsumerConfig|ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9094]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-notification-listener-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = notification-listener-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+09:03:42.977|main|org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector|initializing Kafka metrics collector
+09:03:43.048|main|org.apache.kafka.common.utils.AppInfoParser|Kafka version: 3.9.1
+09:03:43.048|main|org.apache.kafka.common.utils.AppInfoParser|Kafka commitId: f745dfdcee2b9851
+09:03:43.048|main|org.apache.kafka.common.utils.AppInfoParser|Kafka startTimeMs: 1793750623047
+09:03:43.049|main|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Subscribed to topic(s): medication.missed.aggregated
+09:03:43.052|main|org.apache.kafka.clients.consumer.ConsumerConfig|ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9094]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-diet-warning-listener-2
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = diet-warning-listener
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+09:03:43.052|main|org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector|initializing Kafka metrics collector
+09:03:43.054|main|org.apache.kafka.common.utils.AppInfoParser|Kafka version: 3.9.1
+09:03:43.054|main|org.apache.kafka.common.utils.AppInfoParser|Kafka commitId: f745dfdcee2b9851
+09:03:43.054|main|org.apache.kafka.common.utils.AppInfoParser|Kafka startTimeMs: 1793750623054
+09:03:43.055|main|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Subscribed to topic(s): diet.warning
+09:03:43.055|main|org.apache.kafka.clients.consumer.ConsumerConfig|ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9094]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-notification-listener-group-3
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = notification-listener-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+09:03:43.055|main|org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector|initializing Kafka metrics collector
+09:03:43.057|main|org.apache.kafka.common.utils.AppInfoParser|Kafka version: 3.9.1
+09:03:43.057|main|org.apache.kafka.common.utils.AppInfoParser|Kafka commitId: f745dfdcee2b9851
+09:03:43.057|main|org.apache.kafka.common.utils.AppInfoParser|Kafka startTimeMs: 1793750623057
+09:03:43.057|main|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Subscribed to topic(s): medication.logged
+09:03:43.058|main|org.apache.kafka.clients.consumer.ConsumerConfig|ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9094]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-notification-listener-group-4
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = notification-listener-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+09:03:43.058|main|org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector|initializing Kafka metrics collector
+09:03:43.059|main|org.apache.kafka.common.utils.AppInfoParser|Kafka version: 3.9.1
+09:03:43.059|main|org.apache.kafka.common.utils.AppInfoParser|Kafka commitId: f745dfdcee2b9851
+09:03:43.059|main|org.apache.kafka.common.utils.AppInfoParser|Kafka startTimeMs: 1793750623059
+09:03:43.059|main|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Subscribed to topic(s): medication.missed
+09:03:43.060|main|org.apache.kafka.clients.consumer.ConsumerConfig|ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9094]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-amapill-consumer-group-5
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = amapill-consumer-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+09:03:43.060|main|org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector|initializing Kafka metrics collector
+09:03:43.061|main|org.apache.kafka.common.utils.AppInfoParser|Kafka version: 3.9.1
+09:03:43.061|main|org.apache.kafka.common.utils.AppInfoParser|Kafka commitId: f745dfdcee2b9851
+09:03:43.061|main|org.apache.kafka.common.utils.AppInfoParser|Kafka startTimeMs: 1793750623061
+09:03:43.061|main|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Subscribed to topic(s): invite.accepted
+09:03:43.062|main|org.apache.kafka.clients.consumer.ConsumerConfig|ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9094]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-amapill-consumer-group-6
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = amapill-consumer-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+09:03:43.062|main|org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector|initializing Kafka metrics collector
+09:03:43.063|main|org.apache.kafka.common.utils.AppInfoParser|Kafka version: 3.9.1
+09:03:43.063|main|org.apache.kafka.common.utils.AppInfoParser|Kafka commitId: f745dfdcee2b9851
+09:03:43.063|main|org.apache.kafka.common.utils.AppInfoParser|Kafka startTimeMs: 1793750623063
+09:03:43.063|main|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Subscribed to topic(s): family-chat-topic
+09:03:43.064|main|org.apache.kafka.clients.consumer.ConsumerConfig|ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9094]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-kakao-alert-group-7
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = kakao-alert-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+09:03:43.064|main|org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector|initializing Kafka metrics collector
+09:03:43.065|main|org.apache.kafka.common.utils.AppInfoParser|Kafka version: 3.9.1
+09:03:43.065|main|org.apache.kafka.common.utils.AppInfoParser|Kafka commitId: f745dfdcee2b9851
+09:03:43.065|main|org.apache.kafka.common.utils.AppInfoParser|Kafka startTimeMs: 1793750623065
+09:03:43.065|main|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Subscribed to topic(s): medication.missed.aggregated
+09:03:43.077|main|com.amapill.backend.AmaPillBackendApplication|Started AmaPillBackendApplication in 5.208 seconds (process running for 5.494)
+09:03:43.079|main|com.amapill.backend.global.security.llm.service.SmartGuardSeeder|Smart guard seed resource not found: ai_security/pgvector_seed_data_v1.jsonl
+09:03:43.080|main|com.amapill.backend.global.security.llm.service.SmartGuardSeeder|Smart guard seed resource not found or empty - using default inline seeds (count=12)
+09:03:43.224|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.Metadata|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Cluster ID: MkU3OEVBNTcwNTJENDM2Qg
+09:03:43.224|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.Metadata|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Cluster ID: MkU3OEVBNTcwNTJENDM2Qg
+09:03:43.224|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.Metadata|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Cluster ID: MkU3OEVBNTcwNTJENDM2Qg
+09:03:43.224|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.Metadata|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Cluster ID: MkU3OEVBNTcwNTJENDM2Qg
+09:03:43.225|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Discovered group coordinator localhost:9094 (id: 2147483646 rack: null)
+09:03:43.224|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.Metadata|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Cluster ID: MkU3OEVBNTcwNTJENDM2Qg
+09:03:43.225|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Discovered group coordinator localhost:9094 (id: 2147483646 rack: null)
+09:03:43.225|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Discovered group coordinator localhost:9094 (id: 2147483646 rack: null)
+09:03:43.224|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.Metadata|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Cluster ID: MkU3OEVBNTcwNTJENDM2Qg
+09:03:43.225|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Discovered group coordinator localhost:9094 (id: 2147483646 rack: null)
+09:03:43.224|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.Metadata|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Cluster ID: MkU3OEVBNTcwNTJENDM2Qg
+09:03:43.225|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Discovered group coordinator localhost:9094 (id: 2147483646 rack: null)
+09:03:43.225|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Discovered group coordinator localhost:9094 (id: 2147483646 rack: null)
+09:03:43.225|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Discovered group coordinator localhost:9094 (id: 2147483646 rack: null)
+09:03:43.226|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] (Re-)joining group
+09:03:43.226|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] (Re-)joining group
+09:03:43.226|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] (Re-)joining group
+09:03:43.226|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] (Re-)joining group
+09:03:43.226|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] (Re-)joining group
+09:03:43.226|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] (Re-)joining group
+09:03:43.226|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] (Re-)joining group
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Request joining group due to: need to re-join with the given member-id: consumer-notification-listener-group-1-7370f4cc-6945-4593-a32a-0a1bb5be7d26
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Request joining group due to: need to re-join with the given member-id: consumer-amapill-consumer-group-5-0aa7119b-fefd-415d-ad29-684c890beda2
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] (Re-)joining group
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] (Re-)joining group
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Request joining group due to: need to re-join with the given member-id: consumer-notification-listener-group-4-b03bef96-f63d-4619-87bb-8c9c0c22801d
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Request joining group due to: need to re-join with the given member-id: consumer-notification-listener-group-3-27441479-a2fd-49c9-9616-b87b107472a6
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] (Re-)joining group
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Request joining group due to: need to re-join with the given member-id: consumer-kakao-alert-group-7-6f15439d-e57c-478b-9b87-567a8a513009
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Request joining group due to: need to re-join with the given member-id: consumer-diet-warning-listener-2-ee7937f7-f406-4e96-9fed-c8a294a967de
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] (Re-)joining group
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Request joining group due to: need to re-join with the given member-id: consumer-amapill-consumer-group-6-dd2600ae-b8d3-41ae-abfb-2336d1a360b3
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] (Re-)joining group
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] (Re-)joining group
+09:03:43.244|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] (Re-)joining group
+09:03:46.257|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Successfully joined group with generation Generation{generationId=3, memberId='consumer-amapill-consumer-group-6-dd2600ae-b8d3-41ae-abfb-2336d1a360b3', protocol='range'}
+09:03:46.255|main|org.springframework.ai.retry.autoconfigure.SpringAiRetryAutoConfiguration|Retry error. Retry count: 1, Exception: HTTP 429 - {
+    "error": {
+        "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "type": "insufficient_quota",
+        "param": null,
+        "code": "credit_balance_exhausted"
+    }
+}
+
+org.springframework.ai.retry.NonTransientAiException: HTTP 429 - {
+    "error": {
+        "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "type": "insufficient_quota",
+        "param": null,
+        "code": "credit_balance_exhausted"
+    }
+}
+
+	at org.springframework.ai.retry.autoconfigure.SpringAiRetryAutoConfiguration$2.handleError(SpringAiRetryAutoConfiguration.java:126)
+	at org.springframework.web.client.ResponseErrorHandler.handleError(ResponseErrorHandler.java:58)
+	at org.springframework.web.client.StatusHandler.lambda$fromErrorHandler$1(StatusHandler.java:71)
+	at org.springframework.web.client.StatusHandler.handle(StatusHandler.java:146)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.applyStatusHandlers(DefaultRestClient.java:838)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.lambda$readBody$4(DefaultRestClient.java:827)
+	at org.springframework.web.client.DefaultRestClient.readWithMessageConverters(DefaultRestClient.java:216)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.readBody(DefaultRestClient.java:826)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.lambda$toEntityInternal$2(DefaultRestClient.java:782)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:586)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:540)
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:680)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:821)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.toEntityInternal(DefaultRestClient.java:781)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.toEntity(DefaultRestClient.java:777)
+	at org.springframework.ai.openai.api.OpenAiApi.embeddings(OpenAiApi.java:327)
+	at org.springframework.ai.openai.OpenAiEmbeddingModel.lambda$call$1(OpenAiEmbeddingModel.java:168)
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:357)
+	at org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:230)
+	at org.springframework.ai.openai.OpenAiEmbeddingModel.lambda$call$3(OpenAiEmbeddingModel.java:168)
+	at io.micrometer.observation.Observation.observe(Observation.java:564)
+	at org.springframework.ai.openai.OpenAiEmbeddingModel.call(OpenAiEmbeddingModel.java:166)
+	at org.springframework.ai.embedding.EmbeddingModel.embed(EmbeddingModel.java:91)
+	at org.springframework.ai.vectorstore.pgvector.PgVectorStore.doAdd(PgVectorStore.java:259)
+	at org.springframework.ai.vectorstore.observation.AbstractObservationVectorStore.lambda$add$1(AbstractObservationVectorStore.java:85)
+	at io.micrometer.observation.Observation.observe(Observation.java:498)
+	at org.springframework.ai.vectorstore.observation.AbstractObservationVectorStore.add(AbstractObservationVectorStore.java:85)
+	at com.amapill.backend.global.security.llm.service.SmartGuardSeeder.run(SmartGuardSeeder.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.amapill.backend.global.security.llm.service.SmartGuardSeeder$$SpringCGLIB$$0.run(<generated>)
+	at org.springframework.boot.SpringApplication.lambda$callRunner$4(SpringApplication.java:784)
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82)
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60)
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:796)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:784)
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:772)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:772)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.amapill.backend.AmaPillBackendApplication.main(AmaPillBackendApplication.java:21)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:106)
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64)
+	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40)
+09:03:46.258|main|com.amapill.backend.global.security.llm.service.SmartGuardSeeder|Smart guard seeding failed: HTTP 429 - {
+    "error": {
+        "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        "type": "insufficient_quota",
+        "param": null,
+        "code": "credit_balance_exhausted"
+    }
+}
+
+09:03:46.259|main|org.springdoc.core.events.SpringDocAppInitializer|SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+09:03:46.259|main|org.springdoc.core.events.SpringDocAppInitializer|SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+09:03:46.259|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Successfully joined group with generation Generation{generationId=3, memberId='consumer-amapill-consumer-group-5-0aa7119b-fefd-415d-ad29-684c890beda2', protocol='range'}
+09:03:46.263|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Successfully joined group with generation Generation{generationId=3, memberId='consumer-kakao-alert-group-7-6f15439d-e57c-478b-9b87-567a8a513009', protocol='range'}
+09:03:46.264|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Successfully joined group with generation Generation{generationId=3, memberId='consumer-notification-listener-group-4-b03bef96-f63d-4619-87bb-8c9c0c22801d', protocol='range'}
+09:03:46.265|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Successfully joined group with generation Generation{generationId=3, memberId='consumer-notification-listener-group-3-27441479-a2fd-49c9-9616-b87b107472a6', protocol='range'}
+09:03:46.266|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Successfully joined group with generation Generation{generationId=3, memberId='consumer-notification-listener-group-1-7370f4cc-6945-4593-a32a-0a1bb5be7d26', protocol='range'}
+09:03:46.266|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Finished assignment for group at generation 3: {consumer-kakao-alert-group-7-6f15439d-e57c-478b-9b87-567a8a513009=Assignment(partitions=[medication.missed.aggregated-0])}
+09:03:46.267|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Finished assignment for group at generation 3: {consumer-amapill-consumer-group-6-dd2600ae-b8d3-41ae-abfb-2336d1a360b3=Assignment(partitions=[family-chat-topic-0]), consumer-amapill-consumer-group-5-0aa7119b-fefd-415d-ad29-684c890beda2=Assignment(partitions=[invite.accepted-0])}
+09:03:46.268|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Successfully joined group with generation Generation{generationId=3, memberId='consumer-diet-warning-listener-2-ee7937f7-f406-4e96-9fed-c8a294a967de', protocol='range'}
+09:03:46.268|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Finished assignment for group at generation 3: {consumer-diet-warning-listener-2-ee7937f7-f406-4e96-9fed-c8a294a967de=Assignment(partitions=[diet.warning-0])}
+09:03:46.271|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Finished assignment for group at generation 3: {consumer-notification-listener-group-4-b03bef96-f63d-4619-87bb-8c9c0c22801d=Assignment(partitions=[medication.missed-0]), consumer-notification-listener-group-3-27441479-a2fd-49c9-9616-b87b107472a6=Assignment(partitions=[medication.logged-0]), consumer-notification-listener-group-1-7370f4cc-6945-4593-a32a-0a1bb5be7d26=Assignment(partitions=[medication.missed.aggregated-0])}
+09:03:46.279|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Successfully synced group in generation Generation{generationId=3, memberId='consumer-notification-listener-group-4-b03bef96-f63d-4619-87bb-8c9c0c22801d', protocol='range'}
+09:03:46.280|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Notifying assignor about the new Assignment(partitions=[medication.missed-0])
+09:03:46.280|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Successfully synced group in generation Generation{generationId=3, memberId='consumer-kakao-alert-group-7-6f15439d-e57c-478b-9b87-567a8a513009', protocol='range'}
+09:03:46.280|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Successfully synced group in generation Generation{generationId=3, memberId='consumer-notification-listener-group-3-27441479-a2fd-49c9-9616-b87b107472a6', protocol='range'}
+09:03:46.280|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Successfully synced group in generation Generation{generationId=3, memberId='consumer-amapill-consumer-group-6-dd2600ae-b8d3-41ae-abfb-2336d1a360b3', protocol='range'}
+09:03:46.280|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Notifying assignor about the new Assignment(partitions=[family-chat-topic-0])
+09:03:46.280|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Notifying assignor about the new Assignment(partitions=[medication.logged-0])
+09:03:46.280|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Successfully synced group in generation Generation{generationId=3, memberId='consumer-diet-warning-listener-2-ee7937f7-f406-4e96-9fed-c8a294a967de', protocol='range'}
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Successfully synced group in generation Generation{generationId=3, memberId='consumer-notification-listener-group-1-7370f4cc-6945-4593-a32a-0a1bb5be7d26', protocol='range'}
+09:03:46.280|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Successfully synced group in generation Generation{generationId=3, memberId='consumer-amapill-consumer-group-5-0aa7119b-fefd-415d-ad29-684c890beda2', protocol='range'}
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Notifying assignor about the new Assignment(partitions=[medication.missed.aggregated-0])
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Notifying assignor about the new Assignment(partitions=[invite.accepted-0])
+09:03:46.280|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Notifying assignor about the new Assignment(partitions=[medication.missed.aggregated-0])
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Adding newly assigned partitions: medication.missed-0
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Adding newly assigned partitions: invite.accepted-0
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Adding newly assigned partitions: medication.missed.aggregated-0
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Notifying assignor about the new Assignment(partitions=[diet.warning-0])
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Adding newly assigned partitions: medication.logged-0
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Adding newly assigned partitions: diet.warning-0
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Adding newly assigned partitions: medication.missed.aggregated-0
+09:03:46.281|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Adding newly assigned partitions: family-chat-topic-0
+09:03:46.306|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerUtils|Setting offset for partition diet.warning-0 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9094 (id: 1 rack: null)], epoch=33}}
+09:03:46.306|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerUtils|Setting offset for partition family-chat-topic-0 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9094 (id: 1 rack: null)], epoch=33}}
+09:03:46.307|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerUtils|Setting offset for partition medication.logged-0 to the committed offset FetchPosition{offset=3, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9094 (id: 1 rack: null)], epoch=33}}
+09:03:46.307|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerUtils|Setting offset for partition medication.missed.aggregated-0 to the committed offset FetchPosition{offset=40, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9094 (id: 1 rack: null)], epoch=33}}
+09:03:46.308|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerUtils|Setting offset for partition medication.missed-0 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9094 (id: 1 rack: null)], epoch=33}}
+09:03:46.308|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerUtils|Setting offset for partition medication.missed.aggregated-0 to the committed offset FetchPosition{offset=40, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9094 (id: 1 rack: null)], epoch=33}}
+09:03:46.309|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerUtils|Setting offset for partition invite.accepted-0 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9094 (id: 1 rack: null)], epoch=33}}
+09:03:51.464|http-nio-18082-exec-1|org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/]|Initializing Spring DispatcherServlet 'dispatcherServlet'
+09:03:51.464|http-nio-18082-exec-1|org.springframework.web.servlet.DispatcherServlet|Initializing Servlet 'dispatcherServlet'
+09:03:51.465|http-nio-18082-exec-1|org.springframework.web.servlet.DispatcherServlet|Completed initialization in 1 ms
+09:03:51.510|http-nio-18082-exec-1|com.amapill.backend.domain.medication.api.MedicationLogController|복용 기록 조회 요청 - 사용자 ID: 9001, 날짜: null
+09:03:51.516|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.MedicationLogServiceImpl|복용 로그 조회 - 사용자 ID: 9001, 날짜: null
+09:03:51.524|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationLogMapper.findByUserId|==>  Preparing: SELECT * FROM medication_logs WHERE user_id = ? ORDER BY scheduled_time DESC
+09:03:51.532|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationLogMapper.findByUserId|==> Parameters: 9001(Long)
+09:03:51.545|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationLogMapper.findByUserId|<==      Total: 90
+09:03:51.546|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.546|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90101(Long)
+09:03:51.550|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.550|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90101(Long)
+09:03:51.551|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.551|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.551|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.552|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90103(Long)
+09:03:51.553|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.553|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90103(Long)
+09:03:51.554|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.554|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.554|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.554|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90102(Long)
+09:03:51.555|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.555|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90102(Long)
+09:03:51.556|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.556|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.556|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.556|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90105(Long)
+09:03:51.557|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.557|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90105(Long)
+09:03:51.558|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.558|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.558|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.558|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90104(Long)
+09:03:51.559|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.559|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90104(Long)
+09:03:51.560|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.560|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.560|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.560|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90107(Long)
+09:03:51.561|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.561|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90107(Long)
+09:03:51.561|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.561|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.561|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.562|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90106(Long)
+09:03:51.562|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.562|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90106(Long)
+09:03:51.563|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.563|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.563|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.563|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90109(Long)
+09:03:51.564|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.564|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90109(Long)
+09:03:51.565|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.565|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.565|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.565|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90108(Long)
+09:03:51.566|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.566|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90108(Long)
+09:03:51.567|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.567|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.567|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:51.567|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90110(Long)
+09:03:51.568|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:51.568|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90110(Long)
+09:03:51.569|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:51.569|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:51.569|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:51.569|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90001(Long)
+09:03:51.570|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:51.570|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90001(Long)
+09:03:51.571|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 3
+09:03:51.572|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:51.572|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:51.572|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90003(Long)
+09:03:51.572|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:51.572|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90003(Long)
+09:03:51.573|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 2
+09:03:51.573|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:51.573|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:51.574|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90002(Long)
+09:03:51.574|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:51.574|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90002(Long)
+09:03:51.575|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 3
+09:03:51.575|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:51.576|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:51.576|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90004(Long)
+09:03:51.576|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:51.577|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90004(Long)
+09:03:51.577|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 2
+09:03:51.578|http-nio-18082-exec-1|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:52.689|http-nio-18082-exec-2|com.amapill.backend.domain.medication.api.MedicationLogController|복용 기록 조회 요청 - 사용자 ID: 9001, 날짜: null
+09:03:52.691|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.MedicationLogServiceImpl|복용 로그 조회 - 사용자 ID: 9001, 날짜: null
+09:03:52.692|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationLogMapper.findByUserId|==>  Preparing: SELECT * FROM medication_logs WHERE user_id = ? ORDER BY scheduled_time DESC
+09:03:52.692|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationLogMapper.findByUserId|==> Parameters: 9001(Long)
+09:03:52.695|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationLogMapper.findByUserId|<==      Total: 90
+09:03:52.695|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.695|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90101(Long)
+09:03:52.696|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.696|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90101(Long)
+09:03:52.697|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.697|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.697|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.697|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90103(Long)
+09:03:52.698|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.699|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90103(Long)
+09:03:52.699|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.699|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.699|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.699|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90102(Long)
+09:03:52.700|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.700|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90102(Long)
+09:03:52.701|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.701|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.701|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.701|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90105(Long)
+09:03:52.702|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.702|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90105(Long)
+09:03:52.703|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.703|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.703|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.703|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90104(Long)
+09:03:52.704|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.704|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90104(Long)
+09:03:52.704|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.705|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.705|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.705|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90107(Long)
+09:03:52.705|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.705|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90107(Long)
+09:03:52.706|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.706|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.706|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.706|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90106(Long)
+09:03:52.707|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.707|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90106(Long)
+09:03:52.708|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.708|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.708|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.708|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90109(Long)
+09:03:52.709|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.709|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90109(Long)
+09:03:52.710|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.710|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.710|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.710|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90108(Long)
+09:03:52.711|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.711|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90108(Long)
+09:03:52.711|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.712|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.712|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:52.712|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90110(Long)
+09:03:52.712|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:52.713|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90110(Long)
+09:03:52.713|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:52.713|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:52.713|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:52.713|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90001(Long)
+09:03:52.714|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:52.714|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90001(Long)
+09:03:52.715|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 3
+09:03:52.715|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:52.715|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:52.716|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90003(Long)
+09:03:52.716|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:52.716|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90003(Long)
+09:03:52.717|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 2
+09:03:52.717|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:52.717|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:52.718|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90002(Long)
+09:03:52.718|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:52.718|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90002(Long)
+09:03:52.719|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 3
+09:03:52.719|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:52.719|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:52.720|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90004(Long)
+09:03:52.720|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:52.720|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90004(Long)
+09:03:52.721|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 2
+09:03:52.721|http-nio-18082-exec-2|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:53.799|http-nio-18082-exec-4|com.amapill.backend.domain.medication.api.MedicationLogController|복용 기록 조회 요청 - 사용자 ID: 9001, 날짜: null
+09:03:53.801|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.MedicationLogServiceImpl|복용 로그 조회 - 사용자 ID: 9001, 날짜: null
+09:03:53.802|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationLogMapper.findByUserId|==>  Preparing: SELECT * FROM medication_logs WHERE user_id = ? ORDER BY scheduled_time DESC
+09:03:53.802|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationLogMapper.findByUserId|==> Parameters: 9001(Long)
+09:03:53.805|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationLogMapper.findByUserId|<==      Total: 90
+09:03:53.806|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.806|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90101(Long)
+09:03:53.807|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.807|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90101(Long)
+09:03:53.807|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.808|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.808|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.808|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90103(Long)
+09:03:53.808|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.808|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90103(Long)
+09:03:53.809|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.809|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.809|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.809|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90102(Long)
+09:03:53.810|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.810|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90102(Long)
+09:03:53.811|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.811|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.811|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.811|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90105(Long)
+09:03:53.812|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.812|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90105(Long)
+09:03:53.813|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.813|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.813|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.813|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90104(Long)
+09:03:53.814|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.814|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90104(Long)
+09:03:53.815|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.815|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.815|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.815|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90107(Long)
+09:03:53.816|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.816|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90107(Long)
+09:03:53.817|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.817|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.817|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.817|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90106(Long)
+09:03:53.818|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.818|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90106(Long)
+09:03:53.819|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.819|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.819|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.819|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90109(Long)
+09:03:53.820|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.820|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90109(Long)
+09:03:53.820|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.820|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.820|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.821|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90108(Long)
+09:03:53.821|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.821|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90108(Long)
+09:03:53.822|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.822|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.822|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==>  Preparing: SELECT * FROM medications WHERE id = ?
+09:03:53.822|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|==> Parameters: 90110(Long)
+09:03:53.823|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====>  Preparing: SELECT * FROM medication_schedules WHERE medication_id = ?
+09:03:53.823|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|====> Parameters: 90110(Long)
+09:03:53.823|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findSchedulesByMedicationId|<====      Total: 3
+09:03:53.823|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.MedicationMapper.findById|<==      Total: 1
+09:03:53.823|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:53.824|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90001(Long)
+09:03:53.824|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:53.824|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90001(Long)
+09:03:53.825|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 3
+09:03:53.825|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:53.825|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:53.825|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90003(Long)
+09:03:53.826|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:53.826|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90003(Long)
+09:03:53.827|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 2
+09:03:53.827|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:53.827|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:53.827|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90002(Long)
+09:03:53.828|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:53.828|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90002(Long)
+09:03:53.829|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 3
+09:03:53.829|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:03:53.829|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==>  Preparing: SELECT * FROM prescriptions WHERE id = ?
+09:03:53.829|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|==> Parameters: 90004(Long)
+09:03:53.829|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====>  Preparing: SELECT * FROM medications WHERE prescription_id = ? ORDER BY created_at ASC
+09:03:53.830|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|====> Parameters: 90004(Long)
+09:03:53.830|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findMedicationsByPrescriptionId|<====      Total: 2
+09:03:53.830|http-nio-18082-exec-4|com.amapill.backend.domain.medication.infrastructure.persistence.PrescriptionMapper.findById|<==      Total: 1
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Revoke previously assigned partitions diet.warning-0
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Revoke previously assigned partitions medication.missed.aggregated-0
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Revoke previously assigned partitions family-chat-topic-0
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Revoke previously assigned partitions medication.logged-0
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Revoke previously assigned partitions invite.accepted-0
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Revoke previously assigned partitions medication.missed-0
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Revoke previously assigned partitions medication.missed.aggregated-0
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Member consumer-amapill-consumer-group-6-dd2600ae-b8d3-41ae-abfb-2336d1a360b3 sending LeaveGroup request to coordinator localhost:9094 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Member consumer-diet-warning-listener-2-ee7937f7-f406-4e96-9fed-c8a294a967de sending LeaveGroup request to coordinator localhost:9094 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Member consumer-kakao-alert-group-7-6f15439d-e57c-478b-9b87-567a8a513009 sending LeaveGroup request to coordinator localhost:9094 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Member consumer-notification-listener-group-4-b03bef96-f63d-4619-87bb-8c9c0c22801d sending LeaveGroup request to coordinator localhost:9094 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Member consumer-notification-listener-group-1-7370f4cc-6945-4593-a32a-0a1bb5be7d26 sending LeaveGroup request to coordinator localhost:9094 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Member consumer-notification-listener-group-3-27441479-a2fd-49c9-9616-b87b107472a6 sending LeaveGroup request to coordinator localhost:9094 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Member consumer-amapill-consumer-group-5-0aa7119b-fefd-415d-ad29-684c890beda2 sending LeaveGroup request to coordinator localhost:9094 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Unsubscribed all topics or patterns and assigned partitions
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Unsubscribed all topics or patterns and assigned partitions
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.291|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Unsubscribed all topics or patterns and assigned partitions
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Unsubscribed all topics or patterns and assigned partitions
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Unsubscribed all topics or patterns and assigned partitions
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Unsubscribed all topics or patterns and assigned partitions
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Unsubscribed all topics or patterns and assigned partitions
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-diet-warning-listener-2, groupId=diet-warning-listener] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-4, groupId=notification-listener-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-6, groupId=amapill-consumer-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-1, groupId=notification-listener-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-kakao-alert-group-7, groupId=kakao-alert-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-notification-listener-group-3, groupId=notification-listener-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+09:04:01.292|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.clients.consumer.internals.ConsumerCoordinator|[Consumer clientId=consumer-amapill-consumer-group-5, groupId=amapill-consumer-group] Request joining group due to: consumer pro-actively leaving the group
+09:04:01.612|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics scheduler closed
+09:04:01.612|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.metrics.JmxReporter
+09:04:01.612|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+09:04:01.612|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics reporters closed
+09:04:01.613|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics scheduler closed
+09:04:01.613|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.metrics.JmxReporter
+09:04:01.613|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+09:04:01.613|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics reporters closed
+09:04:01.614|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics scheduler closed
+09:04:01.614|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.metrics.JmxReporter
+09:04:01.614|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+09:04:01.614|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics reporters closed
+09:04:01.615|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics scheduler closed
+09:04:01.615|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.metrics.JmxReporter
+09:04:01.615|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+09:04:01.615|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics reporters closed
+09:04:01.616|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics scheduler closed
+09:04:01.616|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.metrics.JmxReporter
+09:04:01.618|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics scheduler closed
+09:04:01.618|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+09:04:01.618|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.metrics.JmxReporter
+09:04:01.618|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics reporters closed
+09:04:01.618|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+09:04:01.618|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics reporters closed
+09:04:01.619|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics scheduler closed
+09:04:01.619|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.metrics.JmxReporter
+09:04:01.619|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.common.metrics.Metrics|Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+09:04:01.619|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.common.metrics.Metrics|Metrics reporters closed
+09:04:01.630|org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1|org.apache.kafka.common.utils.AppInfoParser|App info kafka.consumer for consumer-amapill-consumer-group-6 unregistered
+09:04:01.631|org.springframework.kafka.KafkaListenerEndpointContainer#4-0-C-1|org.apache.kafka.common.utils.AppInfoParser|App info kafka.consumer for consumer-notification-listener-group-4 unregistered
+09:04:01.631|org.springframework.kafka.KafkaListenerEndpointContainer#3-0-C-1|org.apache.kafka.common.utils.AppInfoParser|App info kafka.consumer for consumer-notification-listener-group-3 unregistered
+09:04:01.631|org.springframework.kafka.KafkaListenerEndpointContainer#2-0-C-1|org.apache.kafka.common.utils.AppInfoParser|App info kafka.consumer for consumer-diet-warning-listener-2 unregistered
+09:04:01.631|org.springframework.kafka.KafkaListenerEndpointContainer#5-0-C-1|org.apache.kafka.common.utils.AppInfoParser|App info kafka.consumer for consumer-amapill-consumer-group-5 unregistered
+09:04:01.631|org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1|org.apache.kafka.common.utils.AppInfoParser|App info kafka.consumer for consumer-kakao-alert-group-7 unregistered
+09:04:01.632|org.springframework.kafka.KafkaListenerEndpointContainer#6-0-C-1|org.apache.kafka.common.utils.AppInfoParser|App info kafka.consumer for consumer-notification-listener-group-1 unregistered
+09:04:01.632|SpringApplicationShutdownHook|org.springframework.boot.web.embedded.tomcat.GracefulShutdown|Commencing graceful shutdown. Waiting for active requests to complete
+09:04:01.634|tomcat-shutdown|org.springframework.boot.web.embedded.tomcat.GracefulShutdown|Graceful shutdown complete
+09:04:01.635|SpringApplicationShutdownHook|org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler|Stopping...
+09:04:01.635|SpringApplicationShutdownHook|org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler|BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@43f91cc8]]
+09:04:01.635|SpringApplicationShutdownHook|org.springframework.messaging.simp.broker.SimpleBrokerMessageHandler|Stopped.
+09:04:01.645|SpringApplicationShutdownHook|com.zaxxer.hikari.HikariDataSource|pgvector-guard - Shutdown initiated...
+09:04:01.646|SpringApplicationShutdownHook|com.zaxxer.hikari.HikariDataSource|pgvector-guard - Shutdown completed.
+09:04:01.655|SpringApplicationShutdownHook|org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean|Closing JPA EntityManagerFactory for persistence unit 'default'
+09:04:01.656|SpringApplicationShutdownHook|com.zaxxer.hikari.HikariDataSource|HikariPool-1 - Shutdown initiated...
+09:04:01.657|SpringApplicationShutdownHook|com.zaxxer.hikari.HikariDataSource|HikariPool-1 - Shutdown completed.
