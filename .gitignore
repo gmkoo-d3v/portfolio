@@ -26,6 +26,7 @@ tmp/
 /assets/overview-image-prompts.md
 
 # Local image drafts and superseded diagrams
+/amapill/images/src/
 /amapill/images/generated/
 /amapill/images/diagrams/ai-guard-8-layers.png
 /amapill/images/diagrams/frontend-performance.png

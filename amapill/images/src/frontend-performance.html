@@ -1,9 +1,0 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>대시보드 성능 최적화 4단계</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="frame"><h1>대시보드 성능 최적화 4단계</h1><div class="sub">불필요한 리렌더와 중복 API 호출 제거</div><div class="cols">
-<div class="col"><h2>1. 셀렉터</h2><div class="body"><div class="box">Zustand 셀렉터에 <code>shallow</code> 비교<small>필요한 상태가 바뀔 때만 구독 컴포넌트 갱신</small></div></div></div>
-<div class="col"><h2>2. 메모이제이션</h2><div class="body"><div class="box">정적 위젯에 <code>React.memo</code><small>요약 카드 · 질병 카드 등 재렌더 차단</small></div></div></div>
-<div class="col"><h2>3. API 캐싱</h2><div class="body"><div class="box"><code>medicationLogStore</code> 캐싱<small>탭 전환 시 같은 데이터 재요청 제거</small></div></div></div>
-<div class="col"><h2>4. 깊은 컴포넌트</h2><div class="body"><div class="box">하위 컴포넌트까지 렌더 비용 정리</div></div></div>
-</div><div class="bottom">
-<div class="stat"><div class="big">2.5초 → 1.5초</div><small>대시보드 초기 로딩 (40%↓)</small></div>
-<div class="stat"><div class="big">1.5초 → 즉시</div><small>탭 전환 Spinner 제거</small></div></div></div></body></html>

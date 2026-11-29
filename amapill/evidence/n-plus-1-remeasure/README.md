@@ -19,8 +19,8 @@ This run measures both sides under the issue's reproduction conditions.
 
 | Path | Source commit | Contents |
 |---|---|---|
-| `before-bd6e399/` | `bd6e399` (= `bc0f66b^1`, pre-fix) | `app.log` (full stdout), `req{1,2,3}.sql` (SQL on the HTTP thread per request), `resp{1,2,3}.json` |
-| `after-bc0f66b/` | `bc0f66b` (PR #113 merge, post-fix) | same files |
+| [Before · bd6e399](./before-bd6e399/) | `bd6e399` (= `bc0f66b^1`, pre-fix) | `app.log` (full stdout), `req{1,2,3}.sql` (SQL on the HTTP thread per request), `resp{1,2,3}.json` |
+| [After · bc0f66b](./after-bc0f66b/) | `bc0f66b` (PR #113 merge, post-fix) | same files |
 | `harness/seed.sql` | — | test data (user 9001) |
 | `harness/run.sh` | — | app launch (port 18082, DB `mydb_n1`, MyBatis via SLF4J with thread name in pattern) |
 | `harness/measure.sh` | — | 3 requests, counts `Preparing:` lines on `http-nio` threads per statement |
@@ -46,20 +46,17 @@ All 3 requests per commit returned HTTP 200 with 90 items and identical SQL coun
 | `PrescriptionMapper.findMedicationsByPrescriptionId` (nested) | 4 | 4 |
 | **Total SQL per request** | **29** | **17** (−41%) |
 
-General form for this endpoint (M = distinct medications, P = distinct prescriptions):
+For this 90-log fixture, the 17 statements after the fix comprise **one log-list SELECT, two IN queries and 14 nested selects**. The nested selects load schedules for 10 medications (`MedicationResultMap`) and medications for 4 prescriptions (`PrescriptionResultMap`). The captured statements show one schedule query per medication even when the prescription path loads that medication again, consistent with MyBatis session-level caching.
 
-- before: `1 + 2M + 2P`
-- after: `3 + M + P`
-
-The remaining `M + P` comes from nested selects in `MedicationResultMap` (`schedules`) and `PrescriptionResultMap` (`medications`). Schedules of medications re-loaded through the prescription path were not queried again (10, not 20); this matches MyBatis session-level caching of the same `findSchedulesByMedicationId` parameter.
+At `bc0f66b`, the service skips each IN query if its ID set is empty. A request without a date that finds zero logs ends after the list SELECT. The later service at `71f5e44` also attempts to create daily logs when a date is supplied. The recorded counts cover requests without a date.
 
 Response time (curl `time_total`, local, 3 samples each): before 0.165 / 0.038 / 0.037 s, after 0.158 / 0.029 / 0.020 s. Too few samples and too small a dataset to support the issue's "3–5 s → 0.5 s"; that claim stays unmeasured.
 
 ## Conclusion
 
 - PR #113 did remove the per-ID lookup loops (14 → 2 calls). The fix works for its stated scope.
-- "197 → 3" is not supported. Measured under the issue's own conditions: **29 → 17**.
-- Follow-up still open (as the PR noted): a lightweight result map without nested selects for the logs API. `PrescriptionSimpleResultMap` already exists and would remove the P nested queries, since the service reads only `getActive()`.
+- The measured total fell from **29 to 17 SQL statements per request** in all three runs.
+- The PR leaves a lightweight result map for the logs API as a follow-up. The service only reads `getActive()` from each prescription, so the existing `PrescriptionSimpleResultMap` could avoid the four prescription-to-medications queries in this fixture.
 
 ## Reproduce
 
