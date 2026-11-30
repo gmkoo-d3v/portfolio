@@ -111,7 +111,7 @@ PoC 구현 범위입니다. 검색 정확도와 동시 접속 규모는 별도 �
 
 [![CodeGuide History — AI 협업 방식의 발전사](./assets/codeguide-workflow.png)](https://github.com/gmkoo-d3v/codeguide#readme)
 
-현재 공개된 구현과 발전 과정 요약은 **[CodeGuide README](https://github.com/gmkoo-d3v/codeguide#readme)**에서 확인할 수 있습니다. 위 그림은 협업 방식의 변화 개요이며, 별도 `codeguide-history` 자료는 공개 준비 중입니다.
+현재 공개된 구현은 **[CodeGuide README](https://github.com/gmkoo-d3v/codeguide#readme)**에서 확인할 수 있습니다. 위 그림은 협업 방식의 변화 개요이며, 별도 [codeguide-history](https://github.com/gmkoo-d3v/codeguide-history) 에서 발전 과정을 확인할 수 있습니다.
 
 서비스를 AI와 함께 구현하면서 세션이 바뀌면 맥락이 끊기고, 계획과 구현·문서가 어긋나는 문제를 겪었습니다. 이를 줄이기 위해 **파일 기반 문서를 작업의 기준 기록으로 삼는 협업 규칙과 검증 도구**를 설계했습니다.
 
